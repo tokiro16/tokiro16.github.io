@@ -11,6 +11,7 @@ export interface Photo {
   pageLabel: string;
   width: number;
   height: number;
+  selfie?: boolean;
 }
 
 export const PHOTOS: Photo[] = [
@@ -57,6 +58,21 @@ export const PHOTOS: Photo[] = [
     height: 707,
   },
   {
+    id: 'park-selfie',
+    src: '/images/selfies/park-selfie.jpg',
+    alt: '时六在公园里用手挡着阳光自拍',
+    title: '公园自拍',
+    description: '在公园晒太阳，拿手挡了一下光。',
+    date: '2026-12-01',
+    kind: '时六',
+    tags: ['时六', '自拍', '公园'],
+    href: '/photos/',
+    pageLabel: '相册',
+    width: 900,
+    height: 1200,
+    selfie: true,
+  },
+  {
     id: 'shiliu-cool',
     src: '/images/shiliu-cool.jpg',
     alt: '时六的照片',
@@ -69,6 +85,7 @@ export const PHOTOS: Photo[] = [
     pageLabel: '首页',
     width: 900,
     height: 1200,
+    selfie: true,
   },
   {
     id: 'shiliu-sweet',
@@ -83,6 +100,7 @@ export const PHOTOS: Photo[] = [
     pageLabel: '关于页',
     width: 900,
     height: 1200,
+    selfie: true,
   },
   {
     id: 'tablet-second-screen',

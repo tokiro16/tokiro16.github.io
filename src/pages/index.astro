@@ -48,7 +48,7 @@ const allPosts = getAllPosts();
       </div>
 
       <aside class="hero-side" aria-label="照片与站点标识">
-        <div class="hero-photo">
+        <a class="hero-photo" href={url('/photos/selfies/')} aria-label="进入时六的自拍相册" title="进入自拍相册">
           <span class="hero-photo-tape" aria-hidden="true"></span>
           <img
             src={url('/images/shiliu-cool.jpg')}
@@ -57,8 +57,8 @@ const allPosts = getAllPosts();
             height="1200"
             loading="eager"
           />
-          <span class="hero-photo-label">SWEET &amp; COOL</span>
-        </div>
+          <span class="hero-photo-label">SELFIES / 自拍相册</span>
+        </a>
         <p class="hero-aside-note">什么都写一点，随便看看。</p>
       </aside>
     </div>

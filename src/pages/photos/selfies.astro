@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PhotoGallery from '../../components/PhotoGallery.astro';
+import { PHOTOS } from '../../data/photos';
+import { url } from '../../lib/urls';
+
+const selfies = PHOTOS.filter((photo) => photo.selfie);
+---
+
+<BaseLayout
+  title="自拍相册"
+  description="时六的自拍照片。"
+>
+  <header class="page-header container">
+    <div>
+      <p class="eyebrow">Selfies / 自拍</p>
+      <h1 class="page-title">我的<br /><em>自拍。</em></h1>
+    </div>
+    <p class="page-intro">
+      这里放我自己的照片。点开可以看大图。
+      <a class="album-link" href={url('/photos/')}>回相册看全部 ↗</a>
+    </p>
+  </header>
+
+  <div class="container">
+    <div class="tag-page-head">
+      <a class="back-link" href={url('/photos/')}>← 所有照片</a>
+      <span class="count">{String(selfies.length).padStart(2, '0')} SELFIES</span>
+    </div>
+
+    <PhotoGallery
+      photos={selfies}
+      showFilters={false}
+      layout="selfies"
+      searchPlaceholder="搜索自拍…"
+      emptyText="没有找到这张自拍。"
+    />
+
+    <div style="height: clamp(2rem, 5vw, 4rem);"></div>
+  </div>
+</BaseLayout>

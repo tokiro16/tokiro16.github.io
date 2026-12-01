@@ -12,12 +12,15 @@
 
 ![时六博客相册](docs/preview-gallery.jpg)
 
+![时六自拍相册](docs/preview-selfies.jpg)
+
 ## 已经包含
 
 - 首页：大标题、精选文章、最新文章、七个主题栏目、关于区
 - 文章页：目录、阅读进度、代码复制、上一篇 / 下一篇、相关推荐、JSON-LD
 - 文章列表：按栏目筛选，支持 `?category=游戏` 这样的链接
 - 相册：集中浏览所有照片，支持搜索、分类和大图查看，并可跳到对应日志或页面
+- 自拍页：单独收集标记为自拍的照片，首页照片可直接点进这个页面
 - 标签页：标签云与标签详情
 - 搜索：`⌘K` / `Ctrl+K` / `/` 打开，客户端全文检索
 - 深浅色主题：跟随系统，也可以手动切换并记住选择
@@ -101,7 +104,7 @@ draft: false
 
 首页主视觉使用 `public/images/shiliu-cool.jpg`，关于页使用 `public/images/shiliu-sweet.jpg`。想换照片时，直接替换这两张图（建议 3:4 竖图，宽度 900px 左右），再编辑 `src/pages/about.astro` 里的文字和「现在」列表即可。
 
-新增相册照片时，把图片放进 `public/images/`，然后在 `src/data/photos.ts` 里加一条记录：图片路径、标题、说明、分类、标签以及对应页面链接。相册页会自动读取这份数据。
+新增相册照片时，把图片放进 `public/images/`，然后在 `src/data/photos.ts` 里加一条记录：图片路径、标题、说明、分类、标签以及对应页面链接。相册页会自动读取这份数据。自拍照额外加上 `selfie: true`，它就会出现在 `/photos/selfies/`。
 
 ## 部署到 GitHub Pages
 
