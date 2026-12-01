@@ -5,7 +5,7 @@ date: 2026-11-27
 category: 日常
 tags: [猫, 傻妞, 壮壮, 日常]
 cover: /images/cats/zhuangzhuang-sleep.jpg
-featured: true
+featured: false
 ---
 
 我和彗星养了两只猫：奶牛猫傻妞，小母猫；狸花猫壮壮，公猫。两只都长得好看，也都聪明。性格差得很远。
