@@ -39,28 +39,15 @@ import '../styles/guestbook.css';
           <p class="board-loading" data-board-loading>正在把粉笔摆好…</p>
         </div>
 
-        <div class="chalk-dock" aria-label="写留言">
-          <span class="chalk-dock-label">写留言</span>
-          <div class="chalk-buttons">
-            {CHALK_COLORS.map((color) => (
-              <button
-                class={`chalk-button chalk-button--${color.id}`}
-                type="button"
-                data-chalk-color={color.id}
-                aria-label={`用${color.label}粉笔写留言`}
-                title={`${color.label}粉笔`}
-              >
-                <img
-                  src={url(`/images/guestbook/chalk-${color.id}.webp`)}
-                  alt=""
-                  width="80"
-                  height="180"
-                  draggable="false"
-                />
-              </button>
-            ))}
-          </div>
-        </div>
+        <button class="chalk-dock" type="button" data-compose-open aria-label="写留言">
+          <img
+            src={url('/images/guestbook/write-message.webp')}
+            alt="写留言"
+            width="480"
+            height="480"
+            draggable="false"
+          />
+        </button>
       </div>
     </div>
 
@@ -77,7 +64,23 @@ import '../styles/guestbook.css';
 
       <p class="eyebrow">Leave a note / 写留言</p>
       <h2 id="message-dialog-title">拿好粉笔，写吧。</h2>
-      <p class="form-color-note">正在使用 <strong data-selected-color-label>粉色</strong> 粉笔</p>
+      <fieldset class="form-color-picker">
+        <legend>选一支粉笔 <small>正在使用 <span data-selected-color-label>粉色</span></small></legend>
+        <div class="color-options">
+          {CHALK_COLORS.map((color) => (
+            <label class="color-option" title={color.label} style={`--option-color: ${color.hex}`}>
+              <input
+                type="radio"
+                name="color"
+                value={color.id}
+                checked={color.id === 'pink'}
+              />
+              <span class="color-swatch" aria-hidden="true"></span>
+              <span class="sr-only">{color.label}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
 
       <label class="form-field">
         <span>你的名字 <small>可以不写</small></span>
@@ -198,16 +201,18 @@ import '../styles/guestbook.css';
     }
   }
 
-  document.querySelectorAll<HTMLButtonElement>('[data-chalk-color]').forEach((button) => {
-    button.addEventListener('click', () => {
-      selectedColor = (button.dataset.chalkColor || 'pink') as ChalkColor;
+  document.querySelector<HTMLButtonElement>('[data-compose-open]')?.addEventListener('click', () => {
+    if (status) status.textContent = '';
+    if (dialog && !dialog.open) dialog.showModal();
+    bodyField?.focus();
+  });
+
+  form?.querySelectorAll<HTMLInputElement>('[name="color"]').forEach((input) => {
+    input.addEventListener('change', () => {
+      if (!input.checked) return;
+      selectedColor = input.value as ChalkColor;
       const color = CHALK_COLORS.find((item) => item.id === selectedColor) || CHALK_COLORS[0];
       if (colorLabel) colorLabel.textContent = color.label;
-      document.querySelectorAll('[data-chalk-color]').forEach((item) => item.classList.remove('is-selected'));
-      button.classList.add('is-selected');
-      if (status) status.textContent = '';
-      if (dialog && !dialog.open) dialog.showModal();
-      bodyField?.focus();
     });
   });
 
@@ -239,6 +244,8 @@ import '../styles/guestbook.css';
       messages = [message, ...messages].slice(0, 80);
       renderMessages();
       form.reset();
+      selectedColor = 'pink';
+      if (colorLabel) colorLabel.textContent = '粉色';
       if (charCount) charCount.textContent = '0';
       dialog?.close();
     } catch (error) {
