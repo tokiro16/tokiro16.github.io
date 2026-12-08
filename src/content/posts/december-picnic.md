@@ -5,7 +5,7 @@ date: 2026-12-05
 category: 玩乐
 tags: [野餐, 海龟汤, 武汉, 自拍, 十二月]
 cover: /images/selfies/picnic-pink-1.jpg
-featured: true
+featured: false
 ---
 
 12 月 5 号，武汉热得不像话。

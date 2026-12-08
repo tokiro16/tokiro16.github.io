@@ -5,7 +5,7 @@ export interface Photo {
   title: string;
   description: string;
   date: string;
-  kind: '猫咪' | '时六' | '空间';
+  kind: '猫咪' | '时六' | '空间' | '玩乐';
   tags: string[];
   href: string;
   pageLabel: string;
@@ -15,6 +15,62 @@ export interface Photo {
 }
 
 export const PHOTOS: Photo[] = [
+  {
+    id: 'festival-artorias',
+    src: '/images/festival/artorias.jpg',
+    alt: '黑暗之魂中的亚尔特留斯',
+    title: '来自深渊的亚尔特留斯',
+    description: '冬日祭上 cos 的角色，《黑暗之魂》里人气很高的角色。',
+    date: '2026-12-06',
+    kind: '玩乐',
+    tags: ['冬日祭', '黑暗之魂', '亚尔特留斯', 'cos'],
+    href: '/blog/december-anime-festival/',
+    pageLabel: '冬日祭，和一场没拍下来的街霸',
+    width: 748,
+    height: 1011,
+  },
+  {
+    id: 'festival-artorias-cosplay',
+    src: '/images/festival/artorias-cosplay.jpg',
+    alt: '时六在冬日祭摆出亚尔特留斯的经典姿势',
+    title: '亚尔特留斯的经典姿势',
+    description: '正好借到了一个 cos 道具，拿来摆 pose。',
+    date: '2026-12-06',
+    kind: '时六',
+    tags: ['时六', '冬日祭', '亚尔特留斯', 'cos'],
+    href: '/blog/december-anime-festival/',
+    pageLabel: '冬日祭，和一场没拍下来的街霸',
+    width: 1000,
+    height: 1333,
+  },
+  {
+    id: 'festival-street-fighter-group',
+    src: '/images/festival/street-fighter-group.jpg',
+    alt: '冬日祭街霸群线下合照',
+    title: '街霸群线下合照',
+    description: '合照里没有 where，太邪恶了。',
+    date: '2026-12-06',
+    kind: '玩乐',
+    tags: ['冬日祭', '街霸', '合照'],
+    href: '/blog/december-anime-festival/',
+    pageLabel: '冬日祭，和一场没拍下来的街霸',
+    width: 960,
+    height: 720,
+  },
+  {
+    id: 'festival-umamusume-boardgame',
+    src: '/images/festival/umamusume-boardgame.jpg',
+    alt: '赛马娘IP桌游和配套周边',
+    title: '赛马娘桌游',
+    description: '冬日祭收的新桌游，不知道会不会好玩，挺期待。',
+    date: '2026-12-06',
+    kind: '玩乐',
+    tags: ['冬日祭', '桌游', '赛马娘'],
+    href: '/blog/december-anime-festival/',
+    pageLabel: '冬日祭，和一场没拍下来的街霸',
+    width: 1280,
+    height: 720,
+  },
   {
     id: 'shaniu-shelf',
     src: '/images/cats/shaniu-shelf.jpg',
