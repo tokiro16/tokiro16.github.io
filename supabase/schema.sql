@@ -20,8 +20,13 @@ CREATE TABLE IF NOT EXISTS public.guestbook (
   name text NOT NULL CHECK (char_length(name) BETWEEN 1 AND 24),
   body text NOT NULL CHECK (char_length(body) BETWEEN 1 AND 500),
   color text NOT NULL CHECK (color IN ('pink', 'red', 'orange', 'yellow', 'white', 'blue', 'purple')),
+  visitor_id uuid,
+  message_date date NOT NULL DEFAULT ((now() AT TIME ZONE 'Asia/Shanghai')::date),
   created_at timestamptz NOT NULL DEFAULT now()
 );
+
+CREATE UNIQUE INDEX IF NOT EXISTS guestbook_visitor_day_uidx
+  ON public.guestbook (visitor_id, message_date);
 
 CREATE INDEX IF NOT EXISTS guestbook_created_at_idx
   ON public.guestbook (created_at DESC);
@@ -111,7 +116,10 @@ AS $$
   LIMIT LEAST(GREATEST(COALESCE(p_limit, 80), 1), 80);
 $$;
 
+DROP FUNCTION IF EXISTS public.add_guestbook_message(text, text, text);
+
 CREATE OR REPLACE FUNCTION public.add_guestbook_message(
+  p_visitor_id uuid DEFAULT NULL,
   p_name text DEFAULT NULL,
   p_body text DEFAULT NULL,
   p_color text DEFAULT 'pink'
@@ -135,9 +143,17 @@ BEGIN
     RAISE EXCEPTION '不支持这个粉笔颜色';
   END IF;
 
-  INSERT INTO public.guestbook (name, body, color)
-  VALUES (v_name, v_body, v_color)
-  RETURNING * INTO v_message;
+  IF p_visitor_id IS NULL THEN
+    RAISE EXCEPTION '缺少访客标识，请刷新页面后再试';
+  END IF;
+
+  BEGIN
+    INSERT INTO public.guestbook (visitor_id, name, body, color)
+    VALUES (p_visitor_id, v_name, v_body, v_color)
+    RETURNING * INTO v_message;
+  EXCEPTION WHEN unique_violation THEN
+    RAISE EXCEPTION '今天已经留过言了，明天再来吧';
+  END;
 
   RETURN v_message;
 END;
@@ -149,9 +165,9 @@ REVOKE ALL ON public.guestbook FROM anon, authenticated;
 REVOKE ALL ON FUNCTION public.get_site_likes() FROM PUBLIC;
 REVOKE ALL ON FUNCTION public.add_site_like(uuid) FROM PUBLIC;
 REVOKE ALL ON FUNCTION public.get_guestbook(integer) FROM PUBLIC;
-REVOKE ALL ON FUNCTION public.add_guestbook_message(text, text, text) FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.add_guestbook_message(uuid, text, text, text) FROM PUBLIC;
 
 GRANT EXECUTE ON FUNCTION public.get_site_likes() TO anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.add_site_like(uuid) TO anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.get_guestbook(integer) TO anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.add_guestbook_message(text, text, text) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.add_guestbook_message(uuid, text, text, text) TO anon, authenticated;

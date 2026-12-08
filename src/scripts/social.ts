@@ -114,6 +114,7 @@ export async function fetchMessages(): Promise<GuestbookMessage[]> {
 
 export async function addMessage(name: string, body: string, color: ChalkColor): Promise<GuestbookMessage> {
   return rpc<GuestbookMessage>('add_guestbook_message', {
+    p_visitor_id: getVisitorId(),
     p_name: name.trim() || null,
     p_body: body.trim(),
     p_color: color,
