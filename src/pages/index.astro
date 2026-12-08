@@ -4,6 +4,7 @@ import Ticker from '../components/Ticker.astro';
 import FeaturedPost from '../components/FeaturedPost.astro';
 import PostRow from '../components/PostRow.astro';
 import Icon from '../components/Icon.astro';
+import LikeButton from '../components/LikeButton.astro';
 import { SITE } from '../config';
 import { getAllPosts, getFeaturedPost, getRecentPosts } from '../lib/posts';
 import { url } from '../lib/urls';
@@ -45,6 +46,7 @@ const allPosts = getAllPosts();
             <dd>{allPosts.length} 篇日志 · {SITE.topics.length} 个栏目</dd>
           </div>
         </dl>
+        <LikeButton />
       </div>
 
       <aside class="hero-side" aria-label="照片与站点标识">

@@ -4,7 +4,7 @@
 
 线上地址：<https://tokiro16.github.io/>
 
-甜酷黑粉配色、圆润可爱的手写字体、拍立得式照片、深浅色模式、文章搜索、标签归档、RSS 与 SEO 都已经准备好。内容围绕玩乐、游戏、物理、八卦、计算机与美妆穿搭展开，目前保留了一篇真实的串流折腾日志。
+甜酷黑粉配色、圆润可爱的手写字体、拍立得式照片、深浅色模式、文章搜索、标签归档、RSS 与 SEO 都已经准备好。内容围绕玩乐、游戏、物理、八卦、计算机与美妆穿搭展开，目前记录了串流折腾、两只猫、蒙特卡洛 salt 和十二月野餐。
 
 ![时六博客预览](docs/preview.jpg)
 
@@ -23,6 +23,8 @@
 - 文章列表：按栏目筛选，支持 `?category=游戏` 这样的链接
 - 相册：集中浏览所有照片，支持搜索、分类和大图查看，并可跳到对应日志或页面
 - 自拍页：单独收集标记为自拍的照片，首页照片可直接点进这个页面
+- 首页点赞：显示全站总点赞数，每个浏览器访客每天最多点 10 个
+- 留言板：彩色粉笔小黑板，随机颜色与字号展示留言，可署名或匿名
 - 标签页：标签云与标签详情
 - 搜索：`⌘K` / `Ctrl+K` / `/` 打开，客户端全文检索
 - 深浅色主题：跟随系统，也可以手动切换并记住选择
@@ -58,7 +60,7 @@ npm run preview
 - `description`：站点描述
 - `location` / `since`
 - `socials`：GitHub 链接（当前为 `tokiro16`）
-- `topics`：首页的六个主题卡片
+- `topics`：首页的七个主题卡片
 
 如果以后改了 GitHub 用户名，记得同步 `src/config.ts`、`astro.config.mjs` 和 README 里的链接。
 
@@ -107,6 +109,16 @@ draft: false
 首页主视觉使用 `public/images/shiliu-cool.jpg`，关于页使用 `public/images/shiliu-sweet.jpg`。想换照片时，直接替换这两张图（建议 3:4 竖图，宽度 900px 左右），再编辑 `src/pages/about.astro` 里的文字和「现在」列表即可。
 
 新增相册照片时，把图片放进 `public/images/`，然后在 `src/data/photos.ts` 里加一条记录：图片路径、标题、说明、分类、标签以及对应页面链接。相册页会自动读取这份数据。自拍照额外加上 `selfie: true`，它就会出现在 `/photos/selfies/`。
+
+### 4. 点赞与留言板后端
+
+这两个功能使用 Supabase 保存数据，GitHub Pages 只负责静态页面。详细步骤见 [`supabase/README.md`](supabase/README.md)。
+
+1. 在 Supabase 的 SQL Editor 执行 [`supabase/schema.sql`](supabase/schema.sql)。
+2. 复制 `.env.example` 为 `.env.local`，填入 Supabase Project URL 和 anon public key。
+3. 在 GitHub 仓库 Actions Secrets 中添加 `PUBLIC_SUPABASE_URL` 和 `PUBLIC_SUPABASE_ANON_KEY`。
+
+未配置后端时，页面仍可正常打开，点赞和留言会显示“还在准备中”。
 
 ## 部署到 GitHub Pages
 

@@ -12,6 +12,7 @@ export const SITE = {
     { label: '首页', href: '/' },
     { label: '文章', href: '/blog/' },
     { label: '相册', href: '/photos/' },
+    { label: '留言', href: '/guestbook/' },
     { label: '标签', href: '/tags/' },
     { label: '关于', href: '/about/' },
   ],

@@ -33,6 +33,8 @@ jobs:
       - name: Build site
         env:
           ASTRO_TELEMETRY_DISABLED: '1'
+          PUBLIC_SUPABASE_URL: ${{ secrets.PUBLIC_SUPABASE_URL }}
+          PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.PUBLIC_SUPABASE_ANON_KEY }}
           SITE_URL: https://${{ github.repository_owner }}.github.io
           BASE_PATH: ${{ github.event.repository.name == format('{0}.github.io', github.repository_owner) && '/' || format('/{0}', github.event.repository.name) }}
         run: npm run build

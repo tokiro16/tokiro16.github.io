@@ -1,0 +1,82 @@
+---
+import '../styles/social.css';
+---
+
+<div class="like-widget" data-like-widget>
+  <button class="like-button" type="button" data-like-button aria-label="给博客点个赞">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />
+    </svg>
+    <span data-like-label>点赞</span>
+  </button>
+  <p class="like-summary">
+    已有 <strong data-like-total>—</strong> 人点赞
+    <span data-like-remaining>每天可以点 10 个</span>
+  </p>
+  <p class="like-status" data-like-status role="status" aria-live="polite"></p>
+</div>
+
+<script>
+  import { addLike, fetchLikes, getLocalLikeCount, isSocialConfigured } from '../scripts/social';
+
+  const widget = document.querySelector<HTMLElement>('[data-like-widget]');
+  const button = document.querySelector<HTMLButtonElement>('[data-like-button]');
+  const total = document.querySelector<HTMLElement>('[data-like-total]');
+  const label = document.querySelector<HTMLElement>('[data-like-label]');
+  const remaining = document.querySelector<HTMLElement>('[data-like-remaining]');
+  const status = document.querySelector<HTMLElement>('[data-like-status]');
+  let used = getLocalLikeCount();
+  let busy = false;
+
+  function render(result?: { total: number; remaining: number }) {
+    const left = result?.remaining ?? 10 - used;
+    if (result && total) total.textContent = String(result.total);
+    if (remaining) remaining.textContent = left > 0 ? `今天还可以点 ${left} 个` : '今天的 10 个赞已送完';
+    if (button) {
+      button.disabled = left <= 0 || busy;
+      button.setAttribute('aria-label', left > 0 ? `给博客点赞，今天还剩 ${left} 个` : '今天已经点满 10 个赞');
+    }
+    if (label) label.textContent = left > 0 ? '点赞' : '已点满';
+  }
+
+  function init() {
+    render();
+
+    if (!isSocialConfigured) {
+      if (status) status.textContent = '点赞功能还在准备中。';
+      if (button) button.disabled = true;
+      return;
+    }
+
+    fetchLikes()
+      .then((count) => {
+        if (total) total.textContent = String(count);
+      })
+      .catch((error: Error) => {
+        if (status) status.textContent = error.message;
+      });
+
+    button?.addEventListener('click', async () => {
+      if (busy) return;
+      busy = true;
+      render();
+      if (status) status.textContent = '正在送出这个赞…';
+      try {
+        const result = await addLike();
+        used = result.used;
+        render(result);
+        if (status) status.textContent = result.allowed ? '谢谢你的喜欢！' : '今天的赞已经送完啦。';
+        button?.classList.remove('is-popping');
+        void button?.offsetWidth;
+        button?.classList.add('is-popping');
+      } catch (error) {
+        if (status) status.textContent = error instanceof Error ? error.message : '点赞失败，请稍后再试。';
+      } finally {
+        busy = false;
+        render();
+      }
+    });
+  }
+
+  init();
+</script>
