@@ -5,7 +5,7 @@ date: 2026-12-06
 category: 玩乐
 tags: [冬日祭, 动漫协会, 街霸, 黑暗之魂, 桌游, 赛马娘]
 cover: /images/festival/artorias-cosplay.jpg
-featured: true
+featured: false
 ---
 
 本以为 12 月 6 号会下雨，结果天气很好，就来学校参加动漫协会办的冬日祭了。

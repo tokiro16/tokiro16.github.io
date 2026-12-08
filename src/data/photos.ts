@@ -16,6 +16,20 @@ export interface Photo {
 
 export const PHOTOS: Photo[] = [
   {
+    id: 'phantom-blade-zero-clear',
+    src: '/covers/ying-zhi-ren-zero.jpg',
+    alt: '影之刃零通关画面',
+    title: '影之刃零通关',
+    description: '36 小时 6 分钟通关，收集度 89%，死亡 153 次。',
+    date: '2026-12-05',
+    kind: '玩乐',
+    tags: ['影之刃零', '通关', '游戏截图'],
+    href: '/blog/phantom-blade-zero-review/',
+    pageLabel: '影之刃零通关感想',
+    width: 1280,
+    height: 720,
+  },
+  {
     id: 'festival-artorias',
     src: '/images/festival/artorias.jpg',
     alt: '黑暗之魂中的亚尔特留斯',
