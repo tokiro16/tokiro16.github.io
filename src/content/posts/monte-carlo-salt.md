@@ -5,7 +5,7 @@ date: 2026-12-01
 category: 物理
 tags: [蒙特卡洛, 随机数, 模拟, 物理]
 cover: wave
-featured: true
+featured: false
 ---
 
 今天给模拟加了 salt，结果好了很多。

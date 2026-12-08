@@ -14,6 +14,8 @@
 
 ![时六自拍相册](docs/preview-selfies.jpg)
 
+![十二月野餐日志](docs/preview-picnic.jpg)
+
 ## 已经包含
 
 - 首页：大标题、精选文章、最新文章、七个主题栏目、关于区

@@ -3399,6 +3399,24 @@
     margin-block: 0;
   }
 
+  .prose .soup-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+    margin-block: 2rem;
+  }
+
+  .prose .soup-grid figure {
+    margin: 0;
+  }
+
+  .prose .soup-grid img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    background: #171217;
+  }
+
   .prose figcaption {
     margin-top: 0.65rem;
     color: var(--muted);
@@ -3593,6 +3611,12 @@
 
     .about-portrait--photo .portrait-caption {
       position: absolute;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .prose .soup-grid {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 
